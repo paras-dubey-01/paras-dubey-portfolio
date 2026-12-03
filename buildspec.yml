@@ -1,0 +1,16 @@
+version: 0.2
+
+phases:
+  build:
+    commands:
+      - echo "Packaging Paras Dubey Portfolio Website..."
+
+artifacts:
+  files:
+    - index.html
+    - css/**/*
+    - js/**/*
+    - assets/**/*
+    - nginx.conf
+    - appspec.yml
+    - scripts/**/*
