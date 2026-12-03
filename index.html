@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Paras Dubey — DevOps & Cloud Infrastructure Engineer specializing in AWS, Linux Server Administration, Nginx, Docker, and High-Availability Architectures." />
+  <meta name="theme-color" content="#070b14" />
+  <title>Paras Dubey — DevOps & Cloud Infrastructure Engineer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <!-- Boot Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-logo">PD<span>.</span></div>
+      <div class="preloader-bar"><div class="preloader-progress"></div></div>
+      <p class="preloader-status font-mono" id="preloaderText">Initializing cloud environment...</p>
+    </div>
+  </div>
+
+  <!-- Interactive Background Layers -->
+  <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+  <div class="ambient-orb orb-3" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="Paras Dubey Home">
+        <span class="brand-mark">PD<span class="accent">.</span></span>
+        <span class="brand-tag font-mono">v2.4 // prod</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#stack" class="nav-link">Tech Stack</a>
+        <a href="#architecture" class="nav-link">Architecture</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#telemetry" class="nav-link">Telemetry</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark or light theme" title="Switch Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Hire / Connect</a>
+        <button id="menuToggle" class="icon-btn mobile-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-content">
+      <a href="#about" class="drawer-link">01. About</a>
+      <a href="#stack" class="drawer-link">02. Tech Stack</a>
+      <a href="#architecture" class="drawer-link">03. Architecture</a>
+      <a href="#projects" class="drawer-link">04. Projects</a>
+      <a href="#telemetry" class="drawer-link">05. Live Telemetry</a>
+      <a href="#contact" class="drawer-link">06. Contact</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span class="font-mono">ap-south-1 // Available for DevOps &amp; Cloud Engagements</span>
+          </div>
+
+          <h1 class="hero-title">
+            Architecting <span class="gradient-text">Resilient</span> Cloud Infrastructure &amp; Automated Systems.
+          </h1>
+
+          <p class="hero-subtitle">
+            I'm <strong>Paras Dubey</strong>, a <span class="typewriter-wrap"><span id="typewriter" class="accent font-mono"></span><span class="cursor">|</span></span>
+            building secure AWS networks, high-availability Linux servers, Nginx reverse proxies, and containerized deployments.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary btn-lg">
+              <span>Explore Deployments</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#architecture" class="btn btn-glass btn-lg">
+              <span>Inspect Cloud Blueprint</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-val font-mono" data-count="99.9">0</span><span class="metric-unit">%</span>
+              <span class="metric-label">Target Uptime</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-val font-mono" data-count="15">0</span><span class="metric-unit">+</span>
+              <span class="metric-label">AWS Services</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-val font-mono" data-count="24">0</span><span class="metric-unit">/7</span>
+              <span class="metric-label">Monitoring Mindset</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Terminal Card -->
+        <div class="hero-terminal reveal delay-2">
+          <div class="terminal-window glass-card">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="terminal-title font-mono">paras@aws-bastion:~/infra — bash</div>
+              <button class="terminal-clear font-mono" id="clearTerminalBtn" title="Clear terminal">clear</button>
+            </div>
+            <div class="terminal-body font-mono" id="terminalOutput" tabindex="0">
+              <div class="term-line"><span class="term-muted">Last login: Wed Nov 25 12:30:04 IST on pts/0</span></div>
+              <div class="term-line"><span class="term-prompt">paras@prod:~$</span> whoami</div>
+              <div class="term-line term-success">Paras Dubey — DevOps &amp; AWS Cloud Engineer (Chandigarh, IN)</div>
+              <div class="term-line"><span class="term-prompt">paras@prod:~$</span> systemctl status cloud-infra</div>
+              <div class="term-line"><span class="term-badge">● ACTIVE</span> VPC, EC2, ALB, RDS, Nginx, Docker — all healthy</div>
+              <div class="term-line term-hint">Type <span class="accent">help</span> to run interactive commands (try: <span class="accent">skills</span>, <span class="accent">projects</span>, <span class="accent">aws</span>, <span class="accent">uptime</span>).</div>
+            </div>
+            <form class="terminal-input-row font-mono" id="terminalForm" autocomplete="off">
+              <span class="term-prompt">paras@prod:~$</span>
+              <input type="text" id="terminalInput" placeholder="Enter command (e.g. help)..." aria-label="Interactive terminal command input" />
+            </form>
+          </div>
+
+          <!-- Floating Badges -->
+          <div class="float-badge badge-aws glass-card font-mono">
+            <span class="dot-sm emerald"></span> AWS Certified Path
+          </div>
+          <div class="float-badge badge-linux glass-card font-mono">
+            <span class="dot-sm cyan"></span> Linux &amp; Nginx
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow font-mono">01 // ENGINEER PROFILE</span>
+          <h2 class="section-title">Bridging Infrastructure, Security &amp; Reliability</h2>
+          <p class="section-desc">Focused on clean network architecture, zero-downtime deployments, and rock-solid Linux server operations.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card glass-card reveal">
+            <div class="tab-bar" role="tablist">
+              <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+              <button class="tab-btn" data-tab="workflow" role="tab" aria-selected="false">DevOps Workflow</button>
+              <button class="tab-btn" data-tab="principles" role="tab" aria-selected="false">Core Principles</button>
+            </div>
+
+            <div class="tab-panel active" id="tab-overview">
+              <h3>Turning complex cloud topologies into predictable systems.</h3>
+              <p>
+                As a DevOps Engineer working with global clients, I design, provision, and maintain production environments on Amazon Web Services and Linux. From custom multi-tier VPCs with public/private subnet isolation to reverse-proxying multiple full-stack apps on a single hardened EC2 instance, I love solving real infrastructure bottlenecks.
+              </p>
+              <p>
+                My day-to-day involves configuring Application Load Balancers, managing RDS MySQL &amp; PostgreSQL databases with Point-in-Time Recovery (PITR), hardening SSH Bastion Hosts, and containerizing services with Docker.
+              </p>
+              <div class="highlight-grid">
+                <div class="highlight-box">
+                  <span class="hl-label font-mono">BASE</span>
+                  <span class="hl-val">Chandigarh, India</span>
+                </div>
+                <div class="highlight-box">
+                  <span class="hl-label font-mono">CLIENT COLLAB</span>
+                  <span class="hl-val">US &amp; Global Teams</span>
+                </div>
+                <div class="highlight-box">
+                  <span class="hl-label font-mono">PRIMARY OS</span>
+                  <span class="hl-val">Ubuntu / Linux Server</span>
+                </div>
+                <div class="highlight-box">
+                  <span class="hl-label font-mono">FOCUS</span>
+                  <span class="hl-val">AWS, Docker &amp; SRE</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="tab-workflow">
+              <h3>How I take applications from repo to production.</h3>
+              <ul class="workflow-list">
+                <li>
+                  <span class="step-num font-mono">01</span>
+                  <div>
+                    <strong>Network &amp; Security First</strong>
+                    <p>Design isolated VPCs, private database subnets, least-privilege IAM roles, and strict Security Group rules before launching a single compute node.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num font-mono">02</span>
+                  <div>
+                    <strong>Server Hardening &amp; Reverse Proxy</strong>
+                    <p>Configure Ubuntu servers with Nginx/Apache2, SSL termination, PM2 process management, and SSM Session Manager / Bastion access.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num font-mono">03</span>
+                  <div>
+                    <strong>Observability &amp; Disaster Recovery</strong>
+                    <p>Enable CloudWatch metrics, SNS alerts, automated RDS snapshots, and regular Point-in-Time Recovery (PITR) drills.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="tab-panel" id="tab-principles">
+              <h3>Engineering habits I swear by.</h3>
+              <div class="principles-grid">
+                <div class="principle-item">
+                  <h4>Least Privilege Always</h4>
+                  <p>No wildcard IAM policies, no public RDS instances, and encrypted credentials at rest and in transit.</p>
+                </div>
+                <div class="principle-item">
+                  <h4>Document Everything</h4>
+                  <p>Clear runbooks, architecture flows, and reproducible server configurations eliminate guesswork under pressure.</p>
+                </div>
+                <div class="principle-item">
+                  <h4>Automate the Repetitive</h4>
+                  <p>Shell scripts, containerization, and auto-scaling keep human error out of critical deployment paths.</p>
+                </div>
+                <div class="principle-item">
+                  <h4>Verify Backups</h4>
+                  <p>A backup isn't real until you've successfully tested a full Point-in-Time restore.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-side reveal delay-1">
+            <div class="profile-spec-card glass-card">
+              <div class="spec-header">
+                <div class="avatar-ring">
+                  <div class="avatar-inner">PD</div>
+                </div>
+                <div>
+                  <h3>Paras Dubey</h3>
+                  <p class="font-mono accent">DevOps &amp; Cloud Engineer</p>
+                </div>
+              </div>
+              <div class="spec-divider"></div>
+              <div class="spec-rows font-mono">
+                <div class="spec-row"><span>cloud.provider</span><span>AWS (EC2, VPC, RDS, ALB)</span></div>
+                <div class="spec-row"><span>os.preferred</span><span>Ubuntu Linux / WSL</span></div>
+                <div class="spec-row"><span>web.servers</span><span>Nginx, Apache2, PM2</span></div>
+                <div class="spec-row"><span>containers</span><span>Docker, Compose</span></div>
+                <div class="spec-row"><span>databases</span><span>MySQL, PostgreSQL</span></div>
+                <div class="spec-row"><span>monitoring</span><span>CloudWatch, SNS, SES</span></div>
+              </div>
+              <div class="spec-footer">
+                <a href="#contact" class="btn btn-primary btn-block">Start a Conversation</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH STACK MATRIX -->
+    <section id="stack" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow font-mono">02 // CORE CAPABILITIES</span>
+          <h2 class="section-title">Cloud &amp; Infrastructure Stack</h2>
+          <p class="section-desc">Filter across cloud services, Linux administration, containerization, and networking tools.</p>
+        </div>
+
+        <div class="filter-bar reveal" id="stackFilters">
+          <button class="filter-btn active" data-filter="all">All Systems</button>
+          <button class="filter-btn" data-filter="aws">AWS Cloud</button>
+          <button class="filter-btn" data-filter="linux">Linux &amp; Web</button>
+          <button class="filter-btn" data-filter="devops">Containers &amp; DB</button>
+          <button class="filter-btn" data-filter="security">Security &amp; Obs</button>
+        </div>
+
+        <div class="stack-grid" id="stackGrid">
+          <!-- AWS -->
+          <article class="stack-card glass-card tilt-card reveal" data-category="aws">
+            <div class="stack-top">
+              <span class="stack-cat font-mono">AWS COMPUTE &amp; EDGE</span>
+              <span class="stack-level font-mono">92%</span>
+            </div>
+            <h3>EC2, Auto Scaling &amp; ALB/NLB</h3>
+            <p>Multi-AZ load balancing, target group health checks, launch templates, and dynamic scaling policies.</p>
+            <div class="progress-track"><div class="progress-fill" style="--target: 92%"></div></div>
+            <div class="tag-row">
+              <span>EC2</span><span>ALB</span><span>NLB</span><span>ASG</span><span>CloudFront</span>
+            </div>
+          </article>
+
+          <article class="stack-card glass-card tilt-card reveal" data-category="aws">
+            <div class="stack-top">
+              <span class="stack-cat font-mono">AWS NETWORKING</span>
+              <span class="stack-level font-mono">90%</span>
+            </div>
+            <h3>Custom VPC &amp; Route 53</h3>
+            <p>Public/private subnet design, Internet &amp; NAT Gateways, route tables, NACLs, and DNS routing.</p>
+            <div class="progress-track"><div class="progress-fill" style="--target: 90%"></div></div>
+            <div class="tag-row">
+              <span>VPC</span><span>Subnets</span><span>NAT GW</span><span>IGW</span><span>Route 53</span>
+            </div>
+          </article>
+
+          <!-- Linux & Web -->
+          <article class="stack-card glass-card tilt-card reveal" data-category="linux">
+            <div class="stack-top">
+              <span class="stack-cat font-mono">WEB SERVERS</span>
+              <span class="stack-level font-mono">91%</span>
+            </div>
+            <h3>Nginx, Apache2 &amp; Reverse Proxy</h3>
+            <p>Virtual hosts, multi-app path/domain routing, SSL/TLS hardening, gzip optimization, and PM2 clustering.</p>
+            <div class="progress-track"><div class="progress-fill" style="--target: 91%"></div></div>
+            <div class="tag-row">
+              <span>Nginx</span><span>Apache2</span><span>PM2</span><span>LAMP</span>
+            </div>
+          </article>
+
+          <article class="stack-card glass-card tilt-card reveal" data-category="linux">
+            <div class="stack-top">
+              <span class="stack-cat font-mono">SYSTEM ADMIN</span>
+              <span class="stack-level font-mono">89%</span>
+            </div>
+            <h3>Linux Server Administration</h3>
+            <p>Ubuntu server hardening, systemd services, file permissions, SSH tunneling, cron jobs, and shell troubleshooting.</p>
+            <div class="progress-track"><div class="progress-fill" style="--target: 89%"></div></div>
+            <div class="tag-row">
+              <span>Ubuntu</span><span>Bash</span><span>systemd</span><span>SSH</span>
+            </div>
+          </article>
+
+          <!-- Containers & DB -->
+          <article class="stack-card glass-card tilt-card reveal" data-category="devops">
+            <div class="stack-top">
+              <span class="stack-cat font-mono">DATABASES</span>
+              <span class="stack-level font-mono">88%</span>
+            </div>
+            <h3>Amazon RDS (MySQL &amp; PostgreSQL)</h3>
+            <p>Private subnet database provisioning, user privilege isolation, automated backups, and PITR disaster recovery.</p>
+            <div class="progress-track"><div class="progress-fill" style="--target: 88%"></div></div>
+            <div class="tag-row">
+              <span>RDS</span><span>MySQL</span><span>PostgreSQL</span><span>PITR</span>
+            </div>
+          </article>
+
+          <article class="stack-card glass-card tilt-card reveal" data-category="devops">
+            <div class="stack-top">
+              <span class="stack-cat font-mono">CONTAINERS &amp; AI</span>
+              <span class="stack-level font-mono">85%</span>
+            </div>
+            <h3>Docker &amp; Local AI Stacks</h3>
+            <p>Containerized microservices, multi-container networking, Docker Compose, and self-hosted Ollama/LLM environments.</p>
+            <div class="progress-track"><div class="progress-fill" style="--target: 85%"></div></div>
+            <div class="tag-row">
+              <span>Docker</span><span>Compose</span><span>Ollama</span><span>Git</span>
+            </div>
+          </article>
+
+          <!-- Security & Obs -->
+          <article class="stack-card glass-card tilt-card reveal" data-category="security">
+            <div class="stack-top">
+              <span class="stack-cat font-mono">SECURITY &amp; ACCESS</span>
+              <span class="stack-level font-mono">90%</span>
+            </div>
+            <h3>IAM, SSM &amp; Bastion Hosts</h3>
+            <p>Role-based access control, AWS Systems Manager Session Manager, jump servers, and SSH key management.</p>
+            <div class="progress-track"><div class="progress-fill" style="--target: 90%"></div></div>
+            <div class="tag-row">
+              <span>IAM</span><span>SSM</span><span>Bastion</span><span>Security Groups</span>
+            </div>
+          </article>
+
+          <article class="stack-card glass-card tilt-card reveal" data-category="security">
+            <div class="stack-top">
+              <span class="stack-cat font-mono">OBSERVABILITY</span>
+              <span class="stack-level font-mono">86%</span>
+            </div>
+            <h3>CloudWatch, SNS, SES &amp; Lambda</h3>
+            <p>Centralized logs, threshold alarms, automated alert routing via SNS/SES, and event-driven serverless hooks.</p>
+            <div class="progress-track"><div class="progress-fill" style="--target: 86%"></div></div>
+            <div class="tag-row">
+              <span>CloudWatch</span><span>SNS</span><span>SES</span><span>Lambda</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CLOUD ARCHITECTURE EXPLORER -->
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow font-mono">03 // INTERACTIVE BLUEPRINT</span>
+          <h2 class="section-title">Production AWS Architecture Explorer</h2>
+          <p class="section-desc">Click any infrastructure node below to inspect how traffic, security groups, and high availability work together.</p>
+        </div>
+
+        <div class="arch-wrapper glass-card reveal">
+          <div class="arch-diagram">
+            <div class="arch-tier">
+              <span class="tier-label font-mono">EDGE &amp; DNS</span>
+              <button class="arch-node active" data-node="edge">
+                <span class="node-icon">🌐</span>
+                <strong>Route 53 + ALB</strong>
+                <span class="font-mono node-sub">HTTPS :443</span>
+              </button>
+            </div>
+
+            <div class="arch-connector"><span class="flow-pulse"></span></div>
+
+            <div class="arch-tier">
+              <span class="tier-label font-mono">PUBLIC SUBNET (VPC)</span>
+              <div class="arch-node-pair">
+                <button class="arch-node" data-node="nginx">
+                  <span class="node-icon">⚡</span>
+                  <strong>EC2 + Nginx Proxy</strong>
+                  <span class="font-mono node-sub">Next.js + WordPress</span>
+                </button>
+                <button class="arch-node" data-node="bastion">
+                  <span class="node-icon">🔐</span>
+                  <strong>Bastion / SSM</strong>
+                  <span class="font-mono node-sub">Hardened SSH :22</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="arch-connector"><span class="flow-pulse delay"></span></div>
+
+            <div class="arch-tier">
+              <span class="tier-label font-mono">PRIVATE SUBNET (ISOLATED)</span>
+              <div class="arch-node-pair">
+                <button class="arch-node" data-node="rds">
+                  <span class="node-icon">🗄️</span>
+                  <strong>Amazon RDS MySQL</strong>
+                  <span class="font-mono node-sub">Port :3306 // PITR</span>
+                </button>
+                <button class="arch-node" data-node="monitor">
+                  <span class="node-icon">📊</span>
+                  <strong>CloudWatch + SNS</strong>
+                  <span class="font-mono node-sub">Logs &amp; Alarms</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-inspector" id="archInspector">
+            <div class="inspector-badge font-mono" id="inspBadge">EDGE LAYER // TRAFFIC ENTRY</div>
+            <h3 id="inspTitle">Route 53 &amp; Application Load Balancer</h3>
+            <p id="inspDesc">
+              Incoming HTTPS requests hit Route 53 DNS records and terminate TLS at the AWS Application Load Balancer (ALB). Health checks continuously monitor backend EC2 target groups, routing traffic only to healthy instances.
+            </p>
+            <div class="inspector-specs font-mono" id="inspSpecs">
+              <div><span>Protocol:</span> <strong>HTTPS (443) → HTTP (80)</strong></div>
+              <div><span>Security:</span> <strong>Public SG (80/443 only)</strong></div>
+              <div><span>Resilience:</span> <strong>Multi-AZ Target Distribution</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow font-mono">04 // FEATURED WORK</span>
+          <h2 class="section-title">Real-World Cloud Deployments</h2>
+          <p class="section-desc">Hands-on infrastructure builds, server migrations, and recovery drills. Click any project to inspect the full architecture.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card glass-card tilt-card reveal">
+            <div class="project-banner banner-1">
+              <span class="project-num font-mono">01</span>
+              <span class="project-status font-mono">PRODUCTION PATTERN</span>
+            </div>
+            <div class="project-body">
+              <h3>Multi-App Hosting on EC2 behind Nginx &amp; AWS ALB</h3>
+              <p>Hosted a Next.js SaaS application alongside a WordPress site simultaneously on a single Ubuntu EC2 server using Nginx reverse proxy routing and an AWS Application Load Balancer.</p>
+              <div class="tag-row">
+                <span>AWS ALB</span><span>Ubuntu EC2</span><span>Nginx</span><span>Next.js</span><span>WordPress</span><span>PM2</span>
+              </div>
+              <button class="btn btn-glass btn-sm project-modal-btn" data-project="multiapp">
+                Inspect Architecture →
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card glass-card tilt-card reveal delay-1">
+            <div class="project-banner banner-2">
+              <span class="project-num font-mono">02</span>
+              <span class="project-status font-mono">DISASTER RECOVERY</span>
+            </div>
+            <div class="project-body">
+              <h3>Two-Tier AWS VPC Architecture &amp; RDS PITR Drill</h3>
+              <p>Engineered a custom VPC with isolated public/private subnets, Bastion Host SSH access, and a private RDS MySQL database validated with a full Point-in-Time Recovery (PITR) drill.</p>
+              <div class="tag-row">
+                <span>Custom VPC</span><span>RDS MySQL</span><span>Bastion Host</span><span>PITR</span><span>IAM</span>
+              </div>
+              <button class="btn btn-glass btn-sm project-modal-btn" data-project="twotier">
+                Inspect Architecture →
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card glass-card tilt-card reveal delay-2">
+            <div class="project-banner banner-3">
+              <span class="project-num font-mono">03</span>
+              <span class="project-status font-mono">SELF-HOSTED AI</span>
+            </div>
+            <div class="project-body">
+              <h3>Containerized Local AI Stack &amp; LAMP Deployments</h3>
+              <p>Deployed an offline AI workspace with Docker, Ollama (Gemma &amp; Phi-3), and AnythingLLM, alongside debugging and hardening production PHP/MySQL web applications on Ubuntu.</p>
+              <div class="tag-row">
+                <span>Docker</span><span>Ollama</span><span>AnythingLLM</span><span>LAMP</span><span>MySQL</span>
+              </div>
+              <button class="btn btn-glass btn-sm project-modal-btn" data-project="dockerai">
+                Inspect Architecture →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE TELEMETRY DASHBOARD -->
+    <section id="telemetry" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow font-mono">05 // LIVE OBSERVABILITY DEMO</span>
+          <h2 class="section-title">Simulated Cluster Telemetry</h2>
+          <p class="section-desc">Real-time HTML5 Canvas monitor demonstrating frontend performance and DevOps observability aesthetics.</p>
+        </div>
+
+        <div class="telemetry-grid reveal">
+          <div class="telemetry-card glass-card">
+            <div class="tele-header">
+              <div>
+                <span class="font-mono tele-label">EC2 INSTANCE // ap-south-1a</span>
+                <h3>CPU &amp; Nginx Throughput</h3>
+              </div>
+              <div class="tele-live font-mono"><span class="pulse-dot"></span> LIVE STREAM</div>
+            </div>
+            <canvas id="telemetryChart" height="160"></canvas>
+            <div class="tele-stats font-mono">
+              <div><span>CPU Load:</span> <strong id="statCpu">24.2%</strong></div>
+              <div><span>Memory:</span> <strong id="statMem">1.4 / 4.0 GB</strong></div>
+              <div><span>Req/sec:</span> <strong id="statRps">412 rps</strong></div>
+              <div><span>Latency p95:</span> <strong id="statLat">18 ms</strong></div>
+            </div>
+          </div>
+
+          <div class="telemetry-logs glass-card">
+            <div class="tele-header">
+              <h3>Live Access Stream</h3>
+              <span class="font-mono accent">nginx/access.log</span>
+            </div>
+            <div class="log-feed font-mono" id="logFeed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-wrapper glass-card reveal">
+          <div class="contact-info">
+            <span class="section-eyebrow font-mono">06 // GET IN TOUCH</span>
+            <h2 class="section-title">Let's Build Something Reliable Together.</h2>
+            <p>
+              Need help setting up AWS infrastructure, migrating a Linux server, configuring Nginx/ALB, or collaborating on a DevOps project? Drop a message and I'll get back quickly.
+            </p>
+
+            <div class="contact-methods">
+              <div class="method-item">
+                <span class="font-mono method-label">EMAIL</span>
+                <div class="method-row">
+                  <strong id="emailText">paras.dubey.devops@example.com</strong>
+                  <button class="copy-btn font-mono" id="copyEmailBtn">Copy</button>
+                </div>
+              </div>
+              <div class="method-item">
+                <span class="font-mono method-label">LOCATION</span>
+                <strong>Chandigarh, India (IST / UTC+5:30)</strong>
+              </div>
+              <div class="method-item">
+                <span class="font-mono method-label">PROFILES</span>
+                <div class="social-links">
+                  <a href="https://github.com" target="_blank" rel="noopener" class="social-pill">GitHub</a>
+                  <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-pill">LinkedIn</a>
+                  <a href="https://instagram.com/paras.pandit__" target="_blank" rel="noopener" class="social-pill">Instagram</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Alex Rivera" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="alex@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="topic">Topic</label>
+              <select id="topic" name="topic">
+                <option value="AWS Architecture">AWS Cloud Architecture</option>
+                <option value="Linux & Nginx">Linux Server / Nginx Setup</option>
+                <option value="DevOps Role">DevOps / Cloud Opportunity</option>
+                <option value="General">General Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell me about your infrastructure or project..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">
+              <span>Transmit Message</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-mark">PD<span class="accent">.</span></span>
+        <p>© <span id="year"></span> Paras Dubey. Crafted with clean HTML, CSS &amp; JS — ready for Nginx.</p>
+      </div>
+      <div class="footer-right font-mono">
+        <span id="liveClock">--:--:-- IST</span>
+        <button id="backToTop" class="back-top-btn" aria-label="Back to top">↑ Top</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal-overlay" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card glass-card">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      <span class="inspector-badge font-mono" id="modalTag">PROJECT ARCHITECTURE</span>
+      <h3 id="modalTitle">Project Title</h3>
+      <p id="modalSummary" class="modal-summary"></p>
+      <div class="modal-sections">
+        <div class="modal-box">
+          <h4 class="font-mono accent">CHALLENGE</h4>
+          <p id="modalChallenge"></p>
+        </div>
+        <div class="modal-box">
+          <h4 class="font-mono accent">SOLUTION &amp; IMPLEMENTATION</h4>
+          <ul id="modalSteps"></ul>
+        </div>
+      </div>
+      <div class="tag-row" id="modalTech"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/particles.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
